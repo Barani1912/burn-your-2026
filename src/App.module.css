@@ -1,0 +1,269 @@
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background-color: var(--color-hearth);
+  color: var(--color-chalk);
+  overflow-x: hidden;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 78% 62% at 50% 46%,
+    rgba(166, 78, 22, 0.34) 0%,
+    rgba(52, 26, 12, 0.72) 52%,
+    rgba(20, 12, 7, 0.98) 100%
+  );
+}
+
+.mainWrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ritualStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.paperSlot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(88vw, 360px);
+  height: clamp(310px, 54dvh, 460px);
+}
+
+.playerOverlay {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pausePlayButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 214, 153, 0.34);
+  border-radius: 50%;
+  background: rgba(20, 12, 7, 0.56);
+  color: var(--color-chalk);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.pausePlayButton svg {
+  width: 24px;
+  height: 24px;
+}
+
+.playerOverlay:hover .pausePlayButton,
+.playerOverlay:focus-within .pausePlayButton,
+.playerOverlay[data-paused='true'] .pausePlayButton {
+  opacity: 1;
+}
+
+.pausePlayButton:hover {
+  background: rgba(34, 20, 11, 0.82);
+  transform: scale(1.06);
+}
+
+.bottomActionSlot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+  min-height: 52px;
+  pointer-events: auto;
+}
+
+.burnButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  min-width: 184px;
+  padding: 14px 36px;
+  border: 1px solid rgba(255, 199, 102, 0.4);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ef8b32 0%, #c15414 100%);
+  color: #160c06;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 30px rgba(193, 84, 20, 0.36),
+    inset 0 1px 0 rgba(255, 242, 204, 0.42);
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.burnButton:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 36px rgba(232, 122, 36, 0.48),
+    inset 0 1px 0 rgba(255, 242, 204, 0.5);
+}
+
+.burnButton:active {
+  transform: scale(0.985);
+}
+
+.burningActionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  animation: fadeInSmooth 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.restartWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.restartButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 199, 102, 0.36);
+  border-radius: 50%;
+  background: rgba(28, 16, 10, 0.84);
+  color: var(--color-chalk);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(8, 4, 2, 0.45);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.restartButton svg {
+  width: 21px;
+  height: 21px;
+}
+
+.restartButton:hover {
+  background: rgba(46, 26, 15, 0.92);
+  border-color: rgba(255, 199, 102, 0.64);
+}
+
+.restartButton:active {
+  transform: scale(0.96);
+}
+
+.restartTooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(16, 10, 6, 0.94);
+  border: 1px solid rgba(255, 199, 102, 0.28);
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.restartWrap:hover .restartTooltip,
+.restartButton:focus-visible + .restartTooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-height: 540px) {
+  .ritualStage {
+    gap: 14px;
+  }
+
+  .paperSlot {
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burnButton,
+  .pausePlayButton,
+  .restartButton {
+    transition: filter 120ms ease;
+  }
+
+  .burnButton:active,
+  .restartButton:active {
+    transform: none;
+  }
+}

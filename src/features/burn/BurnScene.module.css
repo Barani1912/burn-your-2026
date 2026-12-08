@@ -1,0 +1,57 @@
+.stageFrame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallbackPaper {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(84vw, 440px);
+  height: clamp(240px, 46dvh, 400px);
+  border-radius: var(--radius-paper);
+  background: var(--color-paper);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.stageFrame[data-fallback='true'] .canvas {
+  display: none;
+}
+
+.stageFrame[data-fallback='true'] .fallbackPaper {
+  display: block;
+  animation: fallbackDissolve 3000ms ease-in forwards;
+}
+
+.stageFrame[data-fallback='true'][data-low-motion='true'] .fallbackPaper {
+  animation-duration: 400ms;
+}
+
+@keyframes fallbackDissolve {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageFrame[data-fallback='true'] .fallbackPaper {
+    animation-duration: 400ms;
+  }
+}

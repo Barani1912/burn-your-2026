@@ -1,0 +1,196 @@
+.videoBox {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-paper);
+  box-shadow:
+    0 24px 64px rgba(6, 3, 1, 0.78),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: cardFadeIn 420ms ease-out both;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.paperPreview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 26px 26px 22px;
+  border-radius: var(--radius-paper);
+  background-color: #bd8d57;
+  color: #1f130a;
+  overflow: hidden;
+}
+
+.paperBgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.paperText {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-letter);
+  font-size: 17px;
+  line-height: 30px;
+  color: #1f130a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-paper);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(16, 10, 6, 0.34) 0%,
+    rgba(16, 10, 6, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(255, 228, 190, 0.42);
+  border-radius: 50%;
+  background: rgba(20, 12, 7, 0.78);
+  color: var(--color-chalk);
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(6, 3, 1, 0.58);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.playButton svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+}
+
+.playButton:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: rgba(34, 20, 11, 0.9);
+  border-color: rgba(255, 228, 190, 0.72);
+}
+
+.playButton:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.videoBox[data-low-motion='true'] {
+  animation: cardFadeIn 220ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .videoBox {
+    animation: cardFadeIn 220ms ease both;
+  }
+
+  .playButton:hover,
+  .playButton:active {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.downloadWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  max-width: 260px;
+}
+
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 199, 102, 0.38);
+  border-radius: var(--radius-pill);
+  background: rgba(28, 16, 10, 0.84);
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(8, 4, 2, 0.45);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.downloadButton:hover:not(:disabled) {
+  background: rgba(46, 26, 15, 0.92);
+  border-color: rgba(255, 199, 102, 0.62);
+}
+
+.downloadButton:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.downloadButton:disabled {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.feedback {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.statusText {
+  color: var(--color-ember-bright);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.errorText {
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+@media (max-height: 540px) {
+  .paperPreview {
+    padding: 18px 20px 16px;
+    background-position:
+      0 0,
+      0 18px;
+  }
+
+  .playButton {
+    width: 56px;
+    height: 56px;
+  }
+}

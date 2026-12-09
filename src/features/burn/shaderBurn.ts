@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { PaperRect } from '../../shared/types';
+import { createBurnAudioEngine } from './audio';
 import { createSeededRng } from './edge';
 import { drawAgedParchmentPaper } from './paperTexture';
 
@@ -922,6 +923,7 @@ export function createWebGLBurnEngine(
   let elapsedAccumMs = 0;
   let lastTime: number | null = null;
   let resizeObserver: ResizeObserver | null = null;
+  const audio = createBurnAudioEngine({ seed, lowMotion: false });
 
   // Draw frame 0 synchronously before revealing so there is zero blank-square gap
   frameRenderer.renderAt(0, 0, 0);
@@ -951,6 +953,7 @@ export function createWebGLBurnEngine(
       resizeObserver.disconnect();
       resizeObserver = null;
     }
+    audio.dispose();
     frameRenderer.dispose();
   };
 
@@ -972,6 +975,7 @@ export function createWebGLBurnEngine(
       onBluePhase?.();
     }
 
+    audio.setProgress(progress);
     frameRenderer.renderAt(progress, elapsedAccumMs / 1000, dtSec);
 
     if (progress >= 1) {
@@ -988,6 +992,7 @@ export function createWebGLBurnEngine(
       return;
     }
     paused = nextPaused;
+    audio.setPaused(paused);
     if (paused) {
       if (rafId !== 0 && typeof cancelAnimationFrame === 'function') {
         cancelAnimationFrame(rafId);

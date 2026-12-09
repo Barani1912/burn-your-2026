@@ -19,6 +19,7 @@
     "@fontsource/newsreader": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@types/three": "^0.187.0",
+    "@vercel/analytics": "^2.0.1",
     "mp4-muxer": "^5.2.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
